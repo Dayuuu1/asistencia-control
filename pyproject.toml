@@ -1,0 +1,37 @@
+[project]
+name = "huellacontrol"
+version = "1.1.0"
+description = "Control de asistencia por huella digital, personalizable para cualquier empresa (Flet, Windows)"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Dev_Dayuuu" }]
+dependencies = [
+    "flet==1.0.5",
+    "cryptography==48.0.0",   # AES-256-GCM (huellas y respaldos), HKDF y HMAC
+    "openpyxl==3.1.5",        # reportes e importación en Excel
+    "fpdf2==2.9.0",           # reportes en PDF
+    "pillow==13.0.0",         # logo, fotos e imagen del dedo
+]
+
+[project.optional-dependencies]
+dev = [
+    "flet-desktop==1.0.5",
+    "flet-cli==1.0.5",
+    "flet-web==1.0.5",       # solo para probar la interfaz en el navegador (scripts/capturas.py)
+    "pytest==9.2.0",
+    "playwright==1.65.2",
+    "pyinstaller==6.22.3",
+]
+
+[tool.flet]
+org = "com.devdayuuu"
+product = "HuellaControl"
+company = "Dev_Dayuuu"
+copyright = "(c) 2026 Dev_Dayuuu"
+
+[tool.flet.app]
+path = "src"
+module = "main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
